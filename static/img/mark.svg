@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
+  <defs><linearGradient id="m" x2=".35" y2="1"><stop stop-color="#14B6B2"/><stop offset="1" stop-color="#0A8C8E"/></linearGradient></defs>
+  <rect width="38" height="38" rx="12" fill="url(#m)"/>
+  <g transform="translate(7 7)" fill="white">
+    <ellipse cx="12" cy="15.6" rx="5.6" ry="4.7"/>
+    <ellipse cx="5.4" cy="10.4" rx="2.5" ry="3.1"/>
+    <ellipse cx="9.5" cy="6.2" rx="2.4" ry="3.1"/>
+    <ellipse cx="14.5" cy="6.2" rx="2.4" ry="3.1"/>
+    <ellipse cx="18.6" cy="10.4" rx="2.5" ry="3.1"/>
+  </g>
+</svg>
