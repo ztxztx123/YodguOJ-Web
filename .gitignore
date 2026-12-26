@@ -1,0 +1,17 @@
+# Flask 在本地生成的数据库、会话、私有题包与运行配置不能入库。
+/instance/
+/.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+*.zip
+!examples/A+B.zip
+node_modules/
+test-results/
+playwright-report/
+.vscode/
+.idea/

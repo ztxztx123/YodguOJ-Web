@@ -75,7 +75,7 @@
       <button class="btn-line new" data-act="new">${graphic("i-plus")}新建题目</button>
     </div>`;
     if (role==="admin") return `<div class="page-head"><div>
-      <h1>账号管理</h1><p>按姓名、账号或身份查看演示账号及启停状态。</p>
+      <h1>账号列表</h1><p>按姓名、账号或身份查看账号及启停状态。</p>
     </div></div>`;
     // 从学生可见记录计算统计值，避免显示设计稿中的虚拟提交量或通过率。
     const count = key=>new Set(rows.map(p=>p[key]).filter(Boolean)).size;
@@ -163,7 +163,10 @@
       ${fields}
     </tr>`;
   }
-  function results(role,rows,page,totalPages,count,pageSize) {
+  function results(role,rows,page,totalPages,count,pageSize,emptyLibrary=false) {
+    if (emptyLibrary && role!=="admin") return `<div class="empty">${graphic("cat-sleep")}
+      <div>${role==="teacher"?"还没有题目。点击「新建题目」上传第一份题包。":"暂时没有已发布的题目。"}</div>
+    </div>`;
     if (!rows.length) return `<div class="empty">${graphic("cat-sleep")}
       <div>没有找到匹配的${role==="admin"?"账号":"题目"}，换个关键词试试？</div>
       <button class="btn-line" data-act="reset">清空筛选</button>

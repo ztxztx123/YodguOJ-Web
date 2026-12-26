@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}账号登录{% endblock %}
+{% block attributes %}class="login-page"{% endblock %}
+{% block content %}
+<section class="signin">
+  <div class="welcome">
+    <span class="eyebrow">YodguOJ · 算法题库</span>
+    <h1>今天，也来 AC 一道题吧</h1>
+    <div class="hero-art" aria-hidden="true">
+      <span class="blob"></span>
+      <svg class="m r" viewBox="0 0 200 200"><use href="#cat-ragdoll"/></svg>
+      <svg class="m g" viewBox="0 0 200 200"><use href="#cat-golden"/></svg>
+      <span class="nm nr">小 O</span><span class="nm ng">小 J</span><span class="ac">AC</span>
+    </div>
+  </div>
+  <form class="panel login-card" id="login-form" method="post" action="{{ url_for('auth.login') }}">
+    <h2>账号登录</h2>
+    <p>请使用管理员发放的账号。</p>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label class="field" for="username">账号
+      <input class="form-control" id="username" name="username" autocomplete="username" required autofocus>
+    </label>
+    <label class="field" for="password">密码
+      <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required>
+    </label>
+    <div id="login-error" class="form-error" role="alert"></div>
+    <button class="btn-cy" type="submit">登录</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
+{% endblock %}

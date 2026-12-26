@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{# role 仅用于选择界面和请求路径。API 仍须独立校验会话、角色与题目归属。 #}
+{% block attributes %}data-account-role="{{ user.role }}"{% endblock %}
+{% block navigation %}
+<nav class="main" aria-label="主导航"><button class="on" id="nav-page" data-act="home">{{ page }}</button></nav>
+<div class="tools">
+  <button class="quiet guide" data-act="guide"><svg aria-hidden="true"><use href="#i-help"/></svg>使用指南</button>
+  <div class="identity" id="identity">
+    <span class="avatar"><svg aria-hidden="true"><use href="#{{ 'cat-golden' if user.role == 'teacher' else 'cat-ragdoll' }}"/></svg></span>
+    <span class="who"><b>{{ user.display_name }}</b><small>{{ role_label }}</small></span>
+  </div>
+  <button class="quiet" data-act="logout">退出登录</button>
+</div>
+{% endblock %}
+{% block content %}<div class="panel empty" role="status">正在加载{{ page }}…</div>{% endblock %}
+{% block footer %}<div class="foot-links"><button data-act="home">返回首页</button></div>{% endblock %}
+{% block dialogs %}
+<div id="dialog" class="modal" tabindex="-1" aria-labelledby="dialog-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="dialog-title"></h2>
+        <button type="button" class="icon-btn" data-bs-dismiss="modal" aria-label="关闭" data-icon="x"></button>
+      </div>
+      <div class="modal-body"></div>
+      <div class="modal-footer"></div>
+    </div>
+  </div>
+</div>
+<div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+{% if user.role == 'teacher' %}{% include "_upload.html" %}{% endif %}
+<template id="guide-template">
+  <div class="guide-content">
+    {% if user.role == 'teacher' %}
+    <h3>教师 · 我的题目</h3>
+    <ol>
+      <li>新建题目时选择 ZIP，或者载入 A+B 示例题包。</li>
+      <li>保存草稿后检查题面和样例，点击「发布此版本」才会对学生公开。</li>
+      <li>编辑或换包会新增一个版本。学生仍看到上次发布的版本。</li>
+      <li>可选择历史版本重新发布。撤下后保留全部版本。</li>
+    </ol>
+    {% elif user.role == 'student' %}
+    <h3>学生 · 阅读题目</h3>
+    <p>按题号或标题搜索已发布的题目。点击题名查看题面、资源限制和公开样例。</p>
+    {% else %}
+    <h3>管理员 · 查看账号</h3>
+    <p>输入姓名或账号，配合身份筛选查看账号状态。本页只提供查询。</p>
+    {% endif %}
+  </div>
+</template>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/markdown-it.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/icons.js') }}"></script>
+{% if user.role == 'teacher' %}<script src="{{ url_for('static', filename='js/package.js') }}"></script>{% endif %}
+<script src="{{ url_for('static', filename='js/views.js') }}"></script>
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+{% endblock %}
