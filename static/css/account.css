@@ -1,0 +1,19 @@
+/* 正式站复用题库的色板、猫咪和控件。限制真实姓名占用的空间，保留退出按钮。 */
+.identity .who b{display:block;max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.login-page #main{display:grid;place-items:center;padding-block:46px}
+.signin{width:min(100%,950px);display:grid;grid-template-columns:1fr 394px;align-items:center;gap:76px}
+.welcome{padding:24px 0 18px}
+.welcome h1,.login-card h2{font-family:"Noto Serif SC",Georgia,"Songti SC",SimSun,serif;color:var(--ink);font-weight:700}
+.welcome h1{font-size:34px;margin:14px 0 24px}
+.welcome .hero-art{margin:12px 0 0 49px;width:320px;height:210px}
+.login-card{width:100%;padding:36px 38px 40px}
+.login-card h2{font-size:26px;margin:0 0 8px}
+.login-card p{color:var(--ink-2);font-size:14px;margin-bottom:25px}
+.login-card .field{margin-top:16px}
+.login-card .form-control{background:white;padding:12px}
+.login-card .btn-cy{margin-top:25px;padding-block:12px;font-size:16px}
+.login-card .form-error:empty{display:none}
+#results .empty{padding-block:48px}
+#main .records td{overflow-wrap:anywhere}
+#main .problem-title h1{min-width:0;overflow-wrap:anywhere}
+.modal-body{overflow-wrap:anywhere}

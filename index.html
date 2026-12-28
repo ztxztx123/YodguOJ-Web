@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <!-- 离线演示只加载随项目分发的脚本和图像。connect-src 限制页面发起网络请求，
+       教师选择的 ZIP 由浏览器在本地读取，提交给服务器的功能留在后续阶段。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>算法题库 · YodguOJ</title>
+  <link rel="icon" type="image/svg+xml" href="static/img/mark.svg">
+  <link rel="stylesheet" href="static/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/site.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">跳到正文</a>
+  <!-- 同学提供的 SVG 图形随本页加载，file:// 下不需要外部精灵文件。 -->
+<!-- ===== 猫猫图形库 ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rdFur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDFA"/><stop offset="1" stop-color="#FAF0E4"/>
+    </linearGradient>
+    <radialGradient id="rdMask" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#8E7B72" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#8E7B72" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gdFur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBDFAB"/><stop offset="1" stop-color="#E5A855"/>
+    </linearGradient>
+    <linearGradient id="gdEar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0C079"/><stop offset="1" stop-color="#D99C4C"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="paw" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="15.6" rx="5.6" ry="4.7"/>
+    <ellipse cx="5.4" cy="10.4" rx="2.5" ry="3.1"/>
+    <ellipse cx="9.5" cy="6.2" rx="2.4" ry="3.1"/>
+    <ellipse cx="14.5" cy="6.2" rx="2.4" ry="3.1"/>
+    <ellipse cx="18.6" cy="10.4" rx="2.5" ry="3.1"/>
+  </symbol>
+
+  <!-- 布偶猫 -->
+  <symbol id="cat-ragdoll" viewBox="0 0 200 200">
+    <title>布偶猫 小O</title>
+    <path d="M146 150c21-3 30-19 21-34" fill="none" stroke="#A2908A" stroke-width="13" stroke-linecap="round"/>
+    <path d="M100 104c-31 0-52 23-52 48 0 19 13 30 31 30h42c18 0 31-11 31-30 0-25-21-48-52-48Z" fill="url(#rdFur)" stroke="#EADCCB" stroke-width="2"/>
+    <ellipse cx="80" cy="172" rx="14" ry="9" fill="#FFF8EF" stroke="#EADCCB" stroke-width="2"/>
+    <ellipse cx="120" cy="172" rx="14" ry="9" fill="#FFF8EF" stroke="#EADCCB" stroke-width="2"/>
+    <path d="M62 56 53 19l35 16Z" fill="#8E7B72" stroke="#8E7B72" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M138 56l9-37-35 16Z" fill="#8E7B72" stroke="#8E7B72" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="82" rx="47" ry="43" fill="url(#rdFur)" stroke="#EADCCB" stroke-width="2"/>
+    <ellipse cx="100" cy="64" rx="46" ry="27" fill="url(#rdMask)"/>
+    <ellipse cx="100" cy="100" rx="25" ry="15" fill="#FFFCF7"/>
+    <ellipse cx="82" cy="87" rx="9" ry="11" fill="#7FB4D6"/>
+    <ellipse cx="82" cy="88" rx="4.4" ry="8" fill="#2C4757"/>
+    <circle cx="79" cy="81" r="3.2" fill="#fff"/>
+    <ellipse cx="118" cy="87" rx="9" ry="11" fill="#7FB4D6"/>
+    <ellipse cx="118" cy="88" rx="4.4" ry="8" fill="#2C4757"/>
+    <circle cx="115" cy="81" r="3.2" fill="#fff"/>
+    <path d="M96 97h8l-4 5Z" fill="#E58F9A"/>
+    <path d="M100 102v3M100 105c-1.6 3.6-6 4.4-8.4 1.6M100 105c1.6 3.6 6 4.4 8.4 1.6" fill="none" stroke="#C79A94" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M60 95 33 91M60 101 33 103M140 95l27-4M140 101l27 2" stroke="#DCC9BE" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="66" cy="99" rx="8" ry="5" fill="#F8C9C9" opacity=".6"/>
+    <ellipse cx="134" cy="99" rx="8" ry="5" fill="#F8C9C9" opacity=".6"/>
+  </symbol>
+
+  <!-- 金渐层 -->
+  <symbol id="cat-golden" viewBox="0 0 200 200">
+    <title>金渐层 小J</title>
+    <path d="M54 152c-21-3-30-19-21-34" fill="none" stroke="#C98F44" stroke-width="13" stroke-linecap="round"/>
+    <path d="M100 104c-31 0-52 23-52 48 0 19 13 30 31 30h42c18 0 31-11 31-30 0-25-21-48-52-48Z" fill="url(#gdFur)" stroke="#DCA050" stroke-width="2"/>
+    <ellipse cx="100" cy="146" rx="28" ry="28" fill="#FFF0D4" opacity=".45"/>
+    <ellipse cx="80" cy="172" rx="14" ry="9" fill="#FBE3BC" stroke="#DCA050" stroke-width="2"/>
+    <ellipse cx="120" cy="172" rx="14" ry="9" fill="#FBE3BC" stroke="#DCA050" stroke-width="2"/>
+    <path d="M62 56 53 19l35 16Z" fill="url(#gdEar)" stroke="#DCA050" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M138 56l9-37-35 16Z" fill="url(#gdEar)" stroke="#DCA050" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M63 50 59 31l18 9Z" fill="#F3B6BB"/>
+    <path d="M137 50l4-19-18 9Z" fill="#F3B6BB"/>
+    <ellipse cx="100" cy="82" rx="47" ry="43" fill="url(#gdFur)" stroke="#DCA050" stroke-width="2"/>
+    <path d="M84 44c4 8 6 14 6 20M100 40c0 8 1 15 1 22M116 44c-4 8-6 14-6 20" stroke="#D79A4C" stroke-width="2.4" stroke-linecap="round" opacity=".5" fill="none"/>
+    <ellipse cx="100" cy="100" rx="26" ry="16" fill="#FFF4DD"/>
+    <ellipse cx="82" cy="87" rx="9.5" ry="11.5" fill="#8FB073"/>
+    <ellipse cx="82" cy="88" rx="4.4" ry="8.2" fill="#2F4230"/>
+    <circle cx="79" cy="81" r="3.2" fill="#fff"/>
+    <ellipse cx="118" cy="87" rx="9.5" ry="11.5" fill="#8FB073"/>
+    <ellipse cx="118" cy="88" rx="4.4" ry="8.2" fill="#2F4230"/>
+    <circle cx="115" cy="81" r="3.2" fill="#fff"/>
+    <path d="M96 97h8l-4 5Z" fill="#E08B93"/>
+    <path d="M100 102v3M100 105c-1.6 3.6-6 4.4-8.4 1.6M100 105c1.6 3.6 6 4.4 8.4 1.6" fill="none" stroke="#C08B62" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M60 95 33 91M60 101 33 103M140 95l27-4M140 101l27 2" stroke="#D9AE79" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="66" cy="99" rx="8" ry="5" fill="#F2A9A4" opacity=".55"/>
+    <ellipse cx="134" cy="99" rx="8" ry="5" fill="#F2A9A4" opacity=".55"/>
+  </symbol>
+
+  <!-- 打盹小猫 -->
+  <symbol id="cat-sleep" viewBox="0 0 140 90">
+    <ellipse cx="74" cy="66" rx="42" ry="17" fill="#FFFCF7" stroke="#E8DCCC" stroke-width="2"/>
+    <path d="M108 62c10-2 14-10 8-16" fill="none" stroke="#B0A097" stroke-width="8" stroke-linecap="round"/>
+    <path d="M38 50 33 26l22 10Z" fill="#9C8A82" stroke="#9C8A82" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 46l6-22-22 10Z" fill="#9C8A82" stroke="#9C8A82" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="55" cy="56" rx="27" ry="24" fill="url(#rdFur)" stroke="#E8DCCC" stroke-width="2"/>
+    <ellipse cx="55" cy="46" rx="26" ry="15" fill="url(#rdMask)"/>
+    <path d="M42 58c2.6 2.6 6.4 2.6 9 0M60 58c2.6 2.6 6.4 2.6 9 0" fill="none" stroke="#6E5C55" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M52.5 65h5l-2.5 3Z" fill="#E58F9A"/>
+    <path d="M96 26h6l-6 7h6" fill="none" stroke="#CDE9E6" stroke-width="2" stroke-linecap="round"/>
+    <path d="M112 14h5l-5 6h5" fill="none" stroke="#E9F1F0" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/>
+  </symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.2 1-1.2 1.9"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8h14l-3-3M20 16H6l3 3"/>
+  </symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M6 6l12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 16V4M7 9l5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m5 13 4.5 4.5L19 7"/>
+  </symbol>
+</svg>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <button class="brand" data-act="home" aria-label="YodguOJ 首页">
+        <span class="mark"><svg aria-hidden="true"><use href="#paw"/></svg></span>
+        <span>Yodgu<b>OJ</b></span>
+      </button>
+      <nav class="main" aria-label="主导航"><button class="on" id="nav-page" data-act="home"></button></nav>
+      <div class="tools">
+        <button class="quiet guide" data-act="guide" aria-label="使用指南">
+          <svg aria-hidden="true"><use href="#i-help"/></svg><span>使用指南</span>
+        </button>
+        <div class="dropdown">
+          <button id="switch" class="quiet switch" aria-label="切换身份" data-bs-toggle="dropdown" aria-expanded="false">
+            <svg aria-hidden="true"><use href="#i-swap"/></svg><span>切换身份</span><svg aria-hidden="true" style="width:12px"><use href="#i-chev"/></svg>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end menu" aria-labelledby="switch" id="roles"></div>
+        </div>
+        <div class="identity" id="identity"></div>
+      </div>
+    </div>
+  </header>
+  <!-- 未来 Flask 可将公共框架拆到 base.html。静态原型不用 fetch 加载外部模板。 -->
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>请启用 JavaScript，并使用新版 Edge 或 Chrome 打开这个离线演示。</noscript>
+  </main>
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-note">
+      <svg aria-hidden="true"><use href="#cat-sleep"/></svg>
+      <span>YodguOJ · 本地演示 · 刷新页面将恢复初始数据</span>
+    </div>
+    <div class="foot-links">
+      <button data-act="home">返回首页</button>
+    </div>
+  </div>
+</footer>
+
+  <div id="dialog" class="modal" tabindex="-1" aria-labelledby="dialog-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="dialog-title"></h2>
+          <button type="button" class="icon-btn" data-bs-dismiss="modal" aria-label="关闭" data-icon="x"></button>
+        </div>
+        <div class="modal-body"></div>
+        <div class="modal-footer"></div>
+      </div>
+    </div>
+  </div>
+  <div id="notice" role="status" aria-live="polite" aria-atomic="true"></div>
+  <!-- 新题和换包共享表单结构，app.js 按当前是否已有题号决定保存草稿或追加版本。
+       弹窗关闭后销毁本次内容，下次打开时重新校验文件，避免沿用上次的题包。 -->
+  <template id="upload-template">
+    <p class="muted mb-3" id="upload-tip"></p>
+    <label class="dropzone" for="zip-input">
+      <input type="file" class="visually-hidden" id="zip-input" accept=".zip,application/zip">
+      <span class="di"><svg aria-hidden="true"><use href="#i-up"/></svg></span>
+      <strong>点击选择或拖入 ZIP 题包</strong>
+      <small>压缩包不超过 8 MiB，最多 128 个文件</small>
+    </label>
+    <div class="file-note" role="status"></div>
+    <button class="btn-lite example" data-act="example"><svg width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>载入 A+B 示例题包</button>
+    <details class="rules">
+      <summary>题包需要哪些文件？</summary>
+      <p>根目录放置 <code>problem.json</code>、<code>statement.md</code> 和清单引用的输入、答案文件。题面和公开样例写在 Markdown 里，避免放入隐藏数据。</p>
+      <p>请使用 UTF-8 文件名和普通单卷 ZIP（存储或 Deflate）。单文件最多 2 MiB，解压总量最多 16 MiB。只支持 default 题型、tokens 检查器，分值合计 100 或全部省略。时间限制最多 60,000 ms，内存限制最多 2,048 MiB。</p>
+      <a href="examples/A+B.zip" download="A+B.zip">保存 A+B 示例 ZIP</a>
+    </details>
+  </template>
+  <template id="guide-template">
+    <div class="guide-content">
+      <p>通过顶部「切换身份」体验不同页面。操作只在当前标签页有效，刷新会恢复初始数据。</p>
+      <h3>学生 · 阅读题目</h3>
+      <p>按题号、标题或知识点查找已发布题目，点击一行查看题面和公开样例。本次演示没有答题和评测功能。</p>
+      <h3>教师 · 发布一道题</h3>
+      <ol>
+        <li>进入「我的题目」，点击「新建题目」。</li>
+        <li>选择 ZIP 或载入 A+B 示例，校验通过后保存草稿。</li>
+        <li>预览题面，点击「发布此版本」，切回学生查看。</li>
+        <li>编辑题面或更换题包会新增版本。再次发布前，学生仍看到旧版。撤下题目后，学生题库不再显示。</li>
+      </ol>
+      <h3>管理员 · 查看账号</h3>
+      <p>按姓名、账号或身份查询虚构的演示账号。</p>
+      <div class="info-line">所有文件仅在浏览器本地读取。身份切换只模拟界面，请勿使用真实保密题包。</div>
+    </div>
+  </template>
+
+  <!-- 双击本页即可运行。依赖库、演示数据和业务模块按顺序注册，
+       最后由 app.js 创建内存中的题库并绑定操作。调整顺序前需检查各模块的全局依赖。 -->
+  <script src="static/vendor/jquery.min.js"></script>
+  <script src="static/vendor/bootstrap.bundle.min.js"></script>
+  <script src="static/vendor/markdown-it.umd.min.js"></script>
+  <script src="static/vendor/icons.js"></script>
+  <script src="static/js/seed.js"></script>
+  <script src="static/js/example.js"></script>
+  <script src="static/js/model.js"></script>
+  <script src="static/js/package.js"></script>
+  <script src="static/js/views.js"></script>
+  <script src="static/js/app.js"></script>
+</body>
+</html>

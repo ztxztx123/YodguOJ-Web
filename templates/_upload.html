@@ -1,0 +1,17 @@
+  <template id="upload-template">
+    <p class="muted mb-3" id="upload-tip"></p>
+    <label class="dropzone" for="zip-input">
+      <input type="file" class="visually-hidden" id="zip-input" accept=".zip,application/zip">
+      <span class="di"><svg aria-hidden="true"><use href="#i-up"/></svg></span>
+      <strong>点击选择或拖入 ZIP 题包</strong>
+      <small>压缩包不超过 {{ '%g'|format(config.MAX_ZIP_BYTES / 1048576) }} MiB，最多 {{ config.MAX_ZIP_FILES }} 个文件</small>
+    </label>
+    <div class="file-note" role="status"></div>
+    <button class="btn-lite example" data-act="example"><svg width="15" height="15" aria-hidden="true"><use href="#i-book"/></svg>载入 A+B 示例题包</button>
+    <details class="rules">
+      <summary>题包需要哪些文件？</summary>
+      <p>根目录放置 <code>problem.json</code>、<code>statement.md</code> 和清单引用的输入、答案文件。题面和公开样例写在 Markdown 里，避免放入隐藏数据。</p>
+      <p>请使用 UTF-8 文件名和普通单卷 ZIP（存储或 Deflate）。单文件最多 {{ '%g'|format(config.MAX_ENTRY_BYTES / 1048576) }} MiB，解压总量最多 {{ '%g'|format(config.MAX_EXPANDED_BYTES / 1048576) }} MiB。只支持 default 题型、tokens 检查器，分值合计 100 或全部省略。时间限制最多 {{ config.MAX_TIME_MS }} ms，内存限制最多 {{ config.MAX_MEMORY_MIB }} MiB。</p>
+      <a href="{{ url_for('example') }}" download="A+B.zip">保存 A+B 示例 ZIP</a>
+    </details>
+  </template>
